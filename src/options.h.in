@@ -61,8 +61,9 @@
  * commands use rcsdiff which will use whatever version of diff was specified
  * when rcsdiff was built on your system.
  */
+
 #ifndef DIFF
-#define	DIFF	"diff -a"
+#define	DIFF	"@gdiff_path@"
 #endif
 
 /*
@@ -71,8 +72,9 @@
  * regular expression as an argument.  Specify a full pathname if your site
  * wants to use a particular grep.
  */
+
 #ifndef GREP
-#define	GREP	"grep"
+#define GREP "@ggrep_path@"
 #endif
 
 /*
@@ -181,6 +183,19 @@
  */
 #ifndef CVS_BADROOT
 #define	CVS_BADROOT
+#endif
+
+/*
+ * The "cvs admin" command allows people to get around most of the logging
+ * and info procedures within CVS.  For exmaple, "cvs tag tagname filename"
+ * will perform some validity checks on the tag, while "cvs admin -Ntagname"
+ * will not perform those checks.  For this reason, some sites may wish to
+ * disable the admin function completely.
+ *
+ * To disable the admin function, uncomment the lines below.
+ */
+#ifndef CVS_NOADMIN
+/* #define CVS_NOADMIN */
 #endif
 
 /*
